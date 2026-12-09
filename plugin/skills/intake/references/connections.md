@@ -1,6 +1,6 @@
 ---
 tags: [setup, connectors, nutrition, wearables]
-updated: 2026-11-07
+updated: 2026-12-09
 ---
 
 # Connections: what Michi can plug into
@@ -21,44 +21,33 @@ If a connection is missing, say so in one line and offer the setup steps below. 
 
 ## 1. Hevy (required)
 
-- In Claude: Settings → Connectors → find **Hevy** in the connector directory and connect (if it isn't listed, ask the person who shared the plugin how they added it), then sign in with the user's own Hevy account.
+- In Claude: Settings → Connectors → find **Hevy** in the connector directory and connect, then sign in with the user's own Hevy account.
 - Free Hevy accounts work (limits on routines and custom exercises; see [[hevy]], "Account limits").
 - After connecting, the user should start a new chat (new tools load at the start of a chat).
 
-## 2. Nutrition tracker (strongly recommended)
+## 2. Nutrition tracker (optional, recommended)
 
-Michi's default is **Nutrition MCP**, a free remote connector that logs meals (from photos, labels or text), water, weight and body measurements, and tracks progress against goals.
+Michi doesn't ship or require a particular tracker. If the user wants one, use the connector search tool (if present) to find a nutrition or food-logging connector in the Claude directory, and let the user pick and connect it themselves. Don't tell the user to add a server by address, and don't name one.
 
-- In Claude: Settings → Connectors → **Add custom connector**, URL `https://nutrition-mcp.com/mcp`, then sign in when asked.
-- Start a new chat after connecting.
+**First use (once, after the intake gives targets), with whatever tracker is connected and only the tools it actually has:**
+1. Set the user's timezone and units (kg/lb, cm/in) if the tracker supports it.
+2. Save the targets from the nutrition skill (calories, protein, fat, carbs, water) as goals if it supports goals.
+3. Log the baseline weight and tape measurements if it supports them.
 
-**First use (once, after the intake gives targets):**
-1. Set the user's timezone and units (kg/lb, cm/in).
-2. Save the targets from the nutrition skill with `set_nutrition_goals` (calories, protein, fat, carbs, water).
-3. Log the baseline weight and tape measurements (`log_weight`, `log_body_measurement`).
-
-If the user already uses another tracker (MyFitnessPal, Cronometer…), check for a connector for it first; if there's none, offer Nutrition MCP or carry on with targets only.
+If no tracker is connected or none can be found, carry on with targets only and have the user track by hand.
 
 ## 3. Wearable (optional)
 
 Ask: **"Do you wear a watch or ring that tracks sleep and heart rate? Which one?"** Then:
 
-- **Search for a connector** for that brand first (connector-search tool if present). Use an official or well-maintained connector when one exists.
-- **Garmin:** there's no official Claude connector at the time of writing. The community server Michi has been tested with is **[Mason-Levyy/garmin-personal-mcp](https://github.com/Mason-Levyy/garmin-personal-mcp)**: always give this exact link. Several unrelated projects have similar names (e.g. `garmin-mcp`); they aren't the one Michi was tested with, and at least one has been reported to say "Logged in" without saving the session, so every later call fails. It runs on the user's own computer: it needs the Claude desktop app open on that computer, Python's `uv` installed, and a Garmin Connect login. It's a small project, so say so and let the user decide. Data only flows while that computer is on with the Claude desktop app running. Setup problems: see "Troubleshooting a local connector" below.
-- **Any other brand with no connector:** skip it. Michi works fine without a wearable; ask "how did you sleep?" in reviews instead.
+- **Search for a connector** for that brand (connector search tool if present). If the directory has one, offer it.
+- **No connector found:** skip it. Michi works fine without a wearable; ask "how did you sleep?" in reviews instead. Never walk the user through installing a server on their own computer.
 
 Whatever the watch, remind the user to **wear it at night** (sleep and HRV) and, if they like, in the gym. Training load still comes from the workout log, not the watch.
 
-## Troubleshooting a local connector
+## Never ask for a password in the chat
 
-For servers that run on the user's computer (like the Garmin one), most failures are one of these:
-
-- **Wrong project.** Check the user installed the exact repo linked above, not a similarly named one.
-- **The app can't find `uvx`.** In the config, use the full path to `uvx` as the command (find it with `which uvx` on Mac or `where uvx` on Windows).
-- **Config file location** (`claude_desktop_config.json`): Mac `~/Library/Application Support/Claude/`; Windows `%APPDATA%\Claude\`. Microsoft Store installs of the app may keep it elsewhere under `%LOCALAPPDATA%`.
-- **The app wasn't fully restarted.** Closing the window isn't enough: quit from the tray icon on Windows, or ⌘Q on Mac, then reopen and start a new chat.
-- **Login didn't stick.** If every call says the session is invalid, run the server's own login step again in a terminal and check its token folder isn't empty.
-- **Never ask for a password in the chat.** Logins happen in the user's own terminal or browser.
+Logins happen in the user's own browser or app, on the connector's own sign-in page.
 
 ## Order in the intake
 
