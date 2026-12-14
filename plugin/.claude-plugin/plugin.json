@@ -1,10 +1,10 @@
 {
   "name": "master-michi",
   "displayName": "Master Michi",
-  "version": "0.13.2",
+  "version": "0.13.3",
   "description": "Master Michi: an evidence-based hypertrophy and strength coach, built on science-based training principles. Runs intake, designs programmes, plans progression from your Hevy logs, swaps exercises and covers nutrition basics.",
   "author": {
-    "name": "Ana",
+    "name": "anafoma",
     "url": "https://github.com/anafoma"
   },
   "homepage": "https://github.com/anafoma/master-michi",
